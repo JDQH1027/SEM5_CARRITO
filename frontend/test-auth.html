@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Autenticación</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        .test-section { margin: 20px 0; padding: 20px; border: 1px solid #ddd; }
+        .success { color: green; }
+        .error { color: red; }
+        button { padding: 10px 15px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>Test de Sistema de Autenticación</h1>
+    
+    <div class="test-section">
+        <h2>Test de Login con Admin</h2>
+        <button onclick="testAdminLogin()">Probar Login Admin</button>
+        <div id="adminResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test de Registro</h2>
+        <button onclick="testRegister()">Probar Registro</button>
+        <div id="registerResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Ver Usuarios en LocalStorage</h2>
+        <button onclick="showUsers()">Mostrar Usuarios</button>
+        <div id="usersResult"></div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Limpiar LocalStorage</h2>
+        <button onclick="clearStorage()">Limpiar Todo</button>
+        <div id="clearResult"></div>
+    </div>
+
+    <script>
+        // Usuarios por defecto
+        const DEFAULT_USERS = [
+            { id: "admin-01", email: "admin@superburguer.com", password: "admin", role: "admin" },
+            { id: "vendedor-01", email: "vendedor@superburguer.com", password: "vendedor", role: "vendedor" },
+            { id: "cliente-01", email: "cliente@superburguer.com", password: "cliente", role: "cliente" }
+        ];
+
+        function testAdminLogin() {
+            try {
+                // Simular el proceso de login
+                const email = "admin@superburguer.com";
+                const password = "admin";
+                
+                // Obtener usuarios
+                const users = getAllUsers();
+                console.log("Usuarios disponibles:", users);
+                
+                // Buscar usuario
+                const user = users.find(u => 
+                    u.email.toLowerCase() === email.toLowerCase() && 
+                    u.password === password
+                );
+                
+                if (user) {
+                    document.getElementById('adminResult').innerHTML = 
+                        `<span class="success">✅ Login exitoso! Usuario: ${user.email}, Rol: ${user.role}</span>`;
+                    
+                    // Establecer sesión
+                    localStorage.setItem('user', JSON.stringify(user));
+                } else {
+                    document.getElementById('adminResult').innerHTML = 
+                        `<span class="error">❌ Login falló. Usuario no encontrado.</span>`;
+                }
+            } catch (error) {
+                document.getElementById('adminResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        function testRegister() {
+            try {
+                const newUser = {
+                    email: "test@test.com",
+                    password: "test123",
+                    role: "cliente"
+                };
+                
+                // Verificar si el email ya existe
+                const users = getAllUsers();
+                const exists = users.some(u => u.email.toLowerCase() === newUser.email.toLowerCase());
+                
+                if (exists) {
+                    document.getElementById('registerResult').innerHTML = 
+                        `<span class="error">❌ El email ya existe</span>`;
+                    return;
+                }
+                
+                // Guardar nuevo usuario
+                const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                const userToSave = {
+                    id: `user-${Date.now()}`,
+                    email: newUser.email.toLowerCase(),
+                    password: newUser.password,
+                    role: newUser.role
+                };
+                
+                storedUsers.push(userToSave);
+                localStorage.setItem('users', JSON.stringify(storedUsers));
+                
+                document.getElementById('registerResult').innerHTML = 
+                    `<span class="success">✅ Usuario registrado: ${userToSave.email}</span>`;
+                    
+            } catch (error) {
+                document.getElementById('registerResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        function getAllUsers() {
+            try {
+                const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                const allUsers = [...DEFAULT_USERS];
+                const existingEmails = new Set(allUsers.map(u => u.email.toLowerCase()));
+                
+                storedUsers.forEach(user => {
+                    if (!existingEmails.has(user.email.toLowerCase())) {
+                        allUsers.push(user);
+                    }
+                });
+                
+                return allUsers;
+            } catch (error) {
+                console.error("Error al cargar usuarios:", error);
+                return DEFAULT_USERS;
+            }
+        }
+
+        function showUsers() {
+            try {
+                const users = getAllUsers();
+                const storedUsers = JSON.parse(localStorage.getItem('users') || '[]');
+                
+                let html = `<h3>Usuarios por defecto:</h3>`;
+                DEFAULT_USERS.forEach(user => {
+                    html += `<p>📧 ${user.email} | 🔑 ${user.password} | 👤 ${user.role}</p>`;
+                });
+                
+                html += `<h3>Usuarios en localStorage:</h3>`;
+                if (storedUsers.length === 0) {
+                    html += `<p>Ninguno</p>`;
+                } else {
+                    storedUsers.forEach(user => {
+                        html += `<p>📧 ${user.email} | 🔑 ${user.password} | 👤 ${user.role}</p>`;
+                    });
+                }
+                
+                html += `<h3>Total usuarios combinados: ${users.length}</h3>`;
+                
+                document.getElementById('usersResult').innerHTML = html;
+            } catch (error) {
+                document.getElementById('usersResult').innerHTML = 
+                    `<span class="error">❌ Error: ${error.message}</span>`;
+            }
+        }
+
+        function clearStorage() {
+            localStorage.clear();
+            document.getElementById('clearResult').innerHTML = 
+                `<span class="success">✅ LocalStorage limpiado</span>`;
+        }
+
+        // Mostrar estado inicial
+        window.onload = function() {
+            showUsers();
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SuperBurguer - Demostración del Carrito y Pagos</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+            background: #f4f6f9;
+            color: #333;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px solid #ff9900;
+            padding-bottom: 20px;
+        }
+        .logo {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        .title {
+            color: #232f3e;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 1.1rem;
+        }
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        .feature-card {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9900;
+            transition: transform 0.3s;
+        }
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+        .feature-title {
+            color: #232f3e;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        .feature-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #28a745;
+            font-weight: bold;
+        }
+        .demo-section {
+            background: linear-gradient(135deg, #232f3e, #37475a);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .demo-btn {
+            background: #ff9900;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+        .demo-btn:hover {
+            background: #e68900;
+        }
+        .screenshots {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        .screenshot {
+            background: #f8f9fa;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+        }
+        .screenshot img {
+            max-width: 100%;
+            border-radius: 5px;
+            margin-bottom: 10px;
+        }
+        .tech-stack {
+            background: #e8f4f8;
+            padding: 25px;
+            border-radius: 8px;
+            margin-bottom: 30px;
+        }
+        .tech-stack h3 {
+            color: #232f3e;
+            margin-bottom: 15px;
+        }
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .tech-tag {
+            background: #232f3e;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .benefits {
+            background: #f0fff4;
+            border: 2px solid #28a745;
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+        .benefits h3 {
+            color: #28a745;
+            margin-bottom: 15px;
+        }
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .benefit-item {
+            text-align: center;
+            padding: 15px;
+        }
+        .benefit-icon {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">🍔 SuperBurguer</div>
+            <h1 class="title">Sistema de Carrito y Pagos Implementado</h1>
+            <p class="subtitle">Experiencia de compra estilo Amazon para tu restaurante</p>
+        </div>
+
+        <div class="demo-section">
+            <h2>🚀 ¡Listo para Probar!</h2>
+            <p>La implementación está completa. Accede a la aplicación para experimentar las nuevas funcionalidades.</p>
+            <a href="index.html" class="demo-btn">🔐 Ir a Login/Registro</a>
+            <a href="client.html" class="demo-btn">🛒 Vista de Cliente (Demo)</a>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🛒</div>
+                <h3 class="feature-title">Carrito de Compras Avanzado</h3>
+                <p class="feature-description">Sistema completo de carrito con persistencia y validaciones</p>
+                <ul class="feature-list">
+                    <li>Vista en sidebar estilo Amazon</li>
+                    <li>Contador de productos en tiempo real</li>
+                    <li>Gestión de cantidades (+/-)</li>
+                    <li>Validación de stock automática</li>
+                    <li>Persistencia en localStorage</li>
+                    <li>Cálculo automático de totales</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">💳</div>
+                <h3 class="feature-title">Sistema de Pagos</h3>
+                <p class="feature-description">Checkout completo con múltiples métodos de pago</p>
+                <ul class="feature-list">
+                    <li>Modal de checkout responsive</li>
+                    <li>Formulario de dirección completo</li>
+                    <li>Tarjeta de crédito/débito</li>
+                    <li>Efectivo contra entrega</li>
+                    <li>Transferencia bancaria</li>
+                    <li>Validación en tiempo real</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h3 class="feature-title">Búsqueda y Filtros</h3>
+                <p class="feature-description">Herramientas para encontrar productos fácilmente</p>
+                <ul class="feature-list">
+                    <li>Búsqueda por nombre</li>
+                    <li>Filtros por categoría</li>
+                    <li>Ordenamiento por precio/nombre</li>
+                    <li>Resultados en tiempo real</li>
+                    <li>8 productos predefinidos</li>
+                    <li>Imágenes de alta calidad</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h3 class="feature-title">Diseño Responsive</h3>
+                <p class="feature-description">Experiencia optimizada para todos los dispositivos</p>
+                <ul class="feature-list">
+                    <li>Layout adaptativo</li>
+                    <li>Mobile-first design</li>
+                    <li>Touch-friendly interfaces</li>
+                    <li>Grid responsive</li>
+                    <li>Modal adaptable</li>
+                    <li>Tipografía escalable</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🎨</div>
+                <h3 class="feature-title">UX/UI Profesional</h3>
+                <p class="feature-description">Diseño moderno inspirado en Amazon</p>
+                <ul class="feature-list">
+                    <li>Colores tema Amazon</li>
+                    <li>Animaciones suaves</li>
+                    <li>Estados de hover</li>
+                    <li>Iconografía descriptiva</li>
+                    <li>Feedback visual</li>
+                    <li>Notificaciones toast</li>
+                </ul>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3 class="feature-title">Rendimiento Optimizado</h3>
+                <p class="feature-description">Código eficiente y experiencia fluida</p>
+                <ul class="feature-list">
+                    <li>JavaScript ES6+ modular</li>
+                    <li>CSS Grid y Flexbox</li>
+                    <li>Lazy loading de imágenes</li>
+                    <li>Eventos optimizados</li>
+                    <li>Código limpio y escalable</li>
+                    <li>Documentación completa</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="tech-stack">
+            <h3>🔧 Stack Tecnológico Utilizado</h3>
+            <div class="tech-tags">
+                <span class="tech-tag">HTML5</span>
+                <span class="tech-tag">CSS3</span>
+                <span class="tech-tag">JavaScript ES6+</span>
+                <span class="tech-tag">CSS Grid</span>
+                <span class="tech-tag">Flexbox</span>
+                <span class="tech-tag">LocalStorage</span>
+                <span class="tech-tag">Responsive Design</span>
+                <span class="tech-tag">Unsplash API</span>
+            </div>
+        </div>
+
+        <div class="benefits">
+            <h3>📈 Beneficios para tu Negocio</h3>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">💰</div>
+                    <h4>Aumenta Ventas</h4>
+                    <p>Proceso de compra optimizado</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">😊</div>
+                    <h4>Mejora UX</h4>
+                    <p>Interfaz familiar y profesional</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">📊</div>
+                    <h4>Control Total</h4>
+                    <p>Gestión de stock en tiempo real</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🚀</div>
+                    <h4>Escalable</h4>
+                    <p>Fácil añadir nuevas funciones</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="demo-section">
+            <h2>🎯 Instrucciones de Uso</h2>
+            <div style="text-align: left; max-width: 600px; margin: 0 auto;">
+                <h4>Para Clientes:</h4>
+                <ol>
+                    <li>Regístrate o inicia sesión como "cliente"</li>
+                    <li>Explora productos con búsqueda y filtros</li>
+                    <li>Añade productos al carrito</li>
+                    <li>Gestiona cantidades en el sidebar</li>
+                    <li>Procede al checkout</li>
+                    <li>Completa información de envío y pago</li>
+                    <li>Confirma tu pedido</li>
+                </ol>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><strong>SuperBurguer - Sistema de Carrito y Pagos</strong></p>
+            <p>Implementación completa de e-commerce con experiencia estilo Amazon</p>
+            <p>📄 Consulta el archivo <code>CARRITO_Y_PAGOS_README.md</code> para documentación técnica completa</p>
+        </div>
+    </div>
+</body>
+</html>

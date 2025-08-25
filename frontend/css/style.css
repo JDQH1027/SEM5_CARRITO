@@ -1,0 +1,160 @@
+/* Mueve las reglas @import al principio del archivo */
+@import url('https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Poppins:wght@400;600&display=swap');
+
+:root {
+    --primary-color: #27ae60;
+    --secondary-color: #2c3e50;
+    --background-color: #ecf0f1;
+    --card-bg-color: #ffffff;
+    --text-color: #34495e;
+    --border-color: #bdc3c7;
+    --success-color: #27ae60;
+    --error-color: #c0392b;
+    --font-body: 'Poppins', sans-serif;
+    --font-logo: 'Luckiest Guy', cursive;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-body);
+    background-color: var(--background-color);
+    color: var(--text-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    line-height: 1.6;
+}
+
+.main-auth {
+    width: 100%;
+    max-width: 800px;
+    padding: 20px;
+}
+
+.auth-card {
+    background-color: var(--card-bg-color);
+    border-radius: 12px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    text-align: center;
+}
+
+.superburguer-header {
+    margin-bottom: 30px;
+}
+
+.logo-text {
+    font-family: var(--font-logo);
+    font-size: 2.5em;
+    color: var(--primary-color);
+}
+
+.superburguer-subtitle {
+    font-size: 1.1em;
+    color: var(--secondary-color);
+    opacity: 0.8;
+}
+
+.forms-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    text-align: left;
+}
+
+.form-panel h2 {
+    font-size: 1.5em;
+    color: var(--secondary-color);
+    margin-bottom: 20px;
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 10px;
+    display: inline-block;
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+    color: var(--secondary-color);
+}
+
+.form-block input,
+.form-block select {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 1em;
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.form-block input:focus,
+.form-block select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(230, 126, 34, 0.2);
+}
+
+.form-block button {
+    background-color: var(--secondary-color);
+    color: white;
+    border: none;
+    padding: 14px;
+    border-radius: 6px;
+    font-family: var(--font-body);
+    font-size: 1.1em;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.form-block button:hover {
+    background-color: var(--primary-color);
+    transform: translateY(-2px);
+}
+
+.form-message {
+    margin-top: 15px;
+    font-size: 0.9em;
+    min-height: 1.2em;
+    font-weight: 600;
+}
+
+.form-message.success {
+    color: var(--success-color);
+}
+
+.form-message.error {
+    color: var(--error-color);
+}
+
+#registerMessage:not(:empty) {
+    color: var(--success-color);
+}
+
+#loginMessage:not(:empty) {
+    color: var(--error-color);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .forms-row {
+        grid-template-columns: 1fr;
+    }
+    .auth-card {
+        padding: 20px;
+    }
+}

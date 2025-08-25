@@ -1,0 +1,15 @@
+# Dependencias de Node.js
+# Se pueden reinstalar con `npm install`, por lo que no se suben al repositorio.
+node_modules/
+
+# Archivo de base de datos local
+# No debe ser versionado para que cada desarrollador (o el cliente)
+# tenga su propia base de datos de prueba.
+backend/src/db.json
+
+# Archivos de sistema operativo (opcional, pero buena práctica)
+.DS_Store
+Thumbs.db
+
+# Archivos de log (opcional)
+*.log

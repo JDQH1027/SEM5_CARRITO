@@ -1,0 +1,22 @@
+{
+  "name": "dashboard-superburguer",
+  "version": "1.0.0",
+  "description": "Proyecto SuperBurguer con frontend y backend",
+  "main": "backend/src/server.js",
+  "scripts": {
+    "start": "node backend/src/server.js",
+    "dev": "concurrently \"npm start\" \"live-server frontend/ --port=5501\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.18.2",
+    "lowdb": "^3.0.0"
+  },
+  "devDependencies": {
+    "concurrently": "^7.6.0",
+    "live-server": "^1.2.0"
+  }
+}

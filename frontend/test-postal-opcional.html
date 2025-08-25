@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prueba - Código Postal Opcional</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: #f4f6f9;
+        }
+        .test-container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .alert {
+            padding: 15px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .test-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        .demo-btn {
+            background: #ff9900;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            font-size: 1rem;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            margin: 10px;
+        }
+        .demo-btn:hover {
+            background: #e68900;
+        }
+        .change-list {
+            background: #e8f4f8;
+            padding: 15px;
+            border-left: 4px solid #ff9900;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>✅ Actualización Completada</h1>
+        
+        <div class="alert alert-success">
+            <strong>¡Cambio aplicado exitosamente!</strong> El campo "Código postal" ahora es opcional en el módulo de pagos.
+        </div>
+
+        <div class="test-section">
+            <h2>🔧 Cambios Realizados</h2>
+            <div class="change-list">
+                <h4>Modificaciones en el formulario de checkout:</h4>
+                <ul>
+                    <li>✅ Removido atributo <code>required</code> del campo código postal</li>
+                    <li>✅ Añadido texto "(opcional)" en la etiqueta del campo</li>
+                    <li>✅ Agregado placeholder descriptivo</li>
+                    <li>✅ La validación del formulario ya no requiere este campo</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="test-section">
+            <h2>🧪 Cómo Probar</h2>
+            <ol>
+                <li>Accede al sistema como cliente</li>
+                <li>Añade productos al carrito</li>
+                <li>Procede al checkout</li>
+                <li>Llena el formulario sin el código postal</li>
+                <li>Confirma que el pedido se procesa correctamente</li>
+            </ol>
+        </div>
+
+        <div class="test-section">
+            <h2>📋 Estado del Campo</h2>
+            <p><strong>Antes:</strong></p>
+            <code>&lt;input type="text" class="form-input" id="postalCode" required&gt;</code>
+            
+            <p><strong>Después:</strong></p>
+            <code>&lt;input type="text" class="form-input" id="postalCode" placeholder="Código postal (opcional)"&gt;</code>
+        </div>
+
+        <div style="text-align: center; margin-top: 30px;">
+            <a href="index.html" class="demo-btn">🔐 Ir a Login</a>
+            <a href="client.html" class="demo-btn">🛒 Probar Checkout</a>
+            <a href="demo.html" class="demo-btn">📖 Ver Demostración</a>
+        </div>
+
+        <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #ddd; text-align: center; color: #666;">
+            <p><strong>SuperBurguer</strong> - Campo código postal actualizado como opcional</p>
+            <p><em>Actualización realizada el 24 de agosto de 2025</em></p>
+        </div>
+    </div>
+</body>
+</html>

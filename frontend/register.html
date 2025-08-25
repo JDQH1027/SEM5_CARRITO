@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SuperBurguer – Registro</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bowlby+One+SC&family=Poppins:wght@400;600&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+  <div class="register-container">
+    <h1>Registro</h1>
+    <form id="registerForm">
+      <input type="email" id="registerEmail" required placeholder="Email">
+      <input type="password" id="registerPassword" required placeholder="Contraseña">
+      <select id="registerRole" required>
+        <option value="client">Cliente</option>
+        <option value="admin">Administrador</option>
+      </select>
+      <button type="submit">Registrar</button>
+      <div id="registerMessage"></div>
+    </form>
+    <p>¿Ya tienes una cuenta? <a href="index.html">Inicia sesión aquí</a>.</p>
+  </div>
+  <script src="js/auth.js"></script>
+  <script>
+  document.getElementById('registerForm').onsubmit = function(e) {
+    e.preventDefault();
+    const email = document.getElementById('registerEmail').value;
+    const password = document.getElementById('registerPassword').value;
+    const role = document.getElementById('registerRole').value;
+    const res = registerUser(email, password, role);
+    if (res.success) {
+      document.getElementById('registerMessage').textContent = 'Registro exitoso. Ahora puedes iniciar sesión.';
+    } else {
+      document.getElementById('registerMessage').textContent = res.message;
+    }
+  };
+  </script>
+</body>
+</html>
